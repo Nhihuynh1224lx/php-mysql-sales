@@ -243,7 +243,9 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 ?>
 <main class="container py-5">
 
-    <div class="mb-4">
+    <div class="mb-4 page-intro">
+
+        <span class="page-eyebrow">Bộ sưu tập · Collection</span>
 
         <h1>Sản phẩm</h1>
 
@@ -261,7 +263,7 @@ require_once '/var/www/src/includes/frontend/navbar.php';
     <form
         method="get"
         action="/products.php"
-        class="row g-3 mb-4"
+        class="row g-3 mb-4 filter-panel"
     >
 
         <div class="col-md-6 col-lg-4">
@@ -348,7 +350,7 @@ require_once '/var/www/src/includes/frontend/navbar.php';
     </form>
 
     <!-- Tổng số kết quả trên TẤT CẢ các trang, lấy từ COUNT(*) -->
-    <p class="text-muted">
+    <p class="text-muted result-count">
         Tìm thấy
         <strong><?= $totalProducts ?></strong>
         sản phẩm.
@@ -363,6 +365,11 @@ require_once '/var/www/src/includes/frontend/navbar.php';
                 <div class="col-md-6 col-lg-4">
 
                     <div class="card h-100">
+
+                        <span class="product-badge">
+                            <i class="fa-solid fa-award"></i>
+                            Chính hãng
+                        </span>
 
                         <?php if (!empty($product['ImageFile'])): ?>
 

@@ -173,7 +173,7 @@ $mainMenu = [
             <div class="navbar-tools d-flex align-items-center gap-2 mt-3 mt-xl-0">
 
                 <a
-                    class="btn btn-outline-light btn-sm"
+                    class="btn btn-ghost-light btn-sm"
                     href="/cart.php"
                 >
                     <i class="fa-solid fa-cart-shopping"></i>
@@ -185,7 +185,7 @@ $mainMenu = [
                     <div class="dropdown">
 
                         <button
-                            class="btn btn-outline-light btn-sm dropdown-toggle"
+                            class="btn btn-ghost-light btn-sm dropdown-toggle"
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
@@ -219,7 +219,7 @@ $mainMenu = [
                 <?php else: ?>
 
                     <a
-                        class="btn btn-outline-light btn-sm"
+                        class="btn btn-ghost-light btn-sm"
                         href="/login.php"
                     >
                         <i class="fa-solid fa-right-to-bracket"></i>
@@ -227,7 +227,7 @@ $mainMenu = [
                     </a>
 
                     <a
-                        class="btn btn-light btn-sm"
+                        class="btn btn-gold btn-sm"
                         href="/register.php"
                     >
                         <i class="fa-solid fa-user-plus"></i>

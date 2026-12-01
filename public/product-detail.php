@@ -147,8 +147,9 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 <main class="container py-5">
 
     <!-- Quay lại danh sách sản phẩm -->
-    <a href="/products.php" class="text-decoration-none d-inline-block mb-4">
-        &larr; Quay lại danh sách sản phẩm
+    <a href="/products.php" class="back-link mb-4">
+        <i class="fa-solid fa-arrow-left"></i>
+        Quay lại danh sách sản phẩm
     </a>
 
     <div class="row g-5">

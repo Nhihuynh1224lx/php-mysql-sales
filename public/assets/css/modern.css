@@ -1,0 +1,754 @@
+/* ==========================================================================
+   MODERN UX/UI POLISH — Bida Hoàng Nhi storefront
+   --------------------------------------------------------------------------
+   File này là lớp hoàn thiện đặt SAU storefront.css. Nó không viết lại toàn
+   bộ giao diện cũ mà chỉ tinh chỉnh những điểm ảnh hưởng trực tiếp đến cảm
+   nhận chuyên nghiệp: sticky header, nhịp khoảng trắng, thẻ sản phẩm, hero,
+   form, footer và trạng thái trang vắn.
+
+   Nguyên tắc:
+     - Giữ nguyên màu nỉ xanh + đồng thau của thương hiệu.
+     - Ưu tiên CSS thuần, không thêm JavaScript mới.
+     - Dùng !important chỉ khi cần ghi đè inline style có sẵn trong PHP.
+   ========================================================================== */
+
+:root {
+    --ux-green: #0B5D46;
+    --ux-green-deep: #073F31;
+    --ux-green-ink: #052C23;
+    --ux-green-soft: #E8F3EE;
+    --ux-gold: #C39A35;
+    --ux-gold-bright: #F4CD73;
+    --ux-gold-soft: #FBF5E6;
+    --ux-ink: #12261F;
+    --ux-muted: #6B7C75;
+    --ux-line: #E1EAE6;
+    --ux-canvas: #F4F7F5;
+    --ux-shadow-card: 0 14px 34px -24px rgba(7, 63, 49, 0.45);
+    --ux-shadow-hover: 0 26px 52px -28px rgba(7, 63, 49, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   1. BỐ CỤC TRANG — footer luôn dính đáy khi nội dung ngắn
+   -------------------------------------------------------------------------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ux-canvas);
+}
+
+body > * {
+    flex-shrink: 0;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+body > .site-footer {
+    margin-top: auto;
+}
+
+::selection {
+    background: rgba(195, 154, 53, 0.28);
+    color: var(--ux-green-ink);
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER / NAVIGATION
+   -------------------------------------------------------------------------- */
+
+body > nav.navbar {
+    position: sticky !important;
+    top: 0;
+    z-index: 1030;
+    min-height: 72px;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 44, 35, 0.97) 0%,
+        rgba(11, 93, 70, 0.97) 100%
+    ) !important;
+    border-bottom: 1px solid rgba(244, 205, 115, 0.28);
+    box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+body > nav.navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF !important;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ux-green) 0%, var(--ux-green-deep) 100%);
+    border: 1px solid rgba(244, 205, 115, 0.55);
+    color: var(--ux-gold-bright);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+body > nav.navbar .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.55rem 0.72rem !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82) !important;
+    transition: color 160ms ease;
+}
+
+body > nav.navbar .nav-link i {
+    font-size: 0.86rem;
+    color: rgba(244, 205, 115, 0.82);
+}
+
+body > nav.navbar .nav-link:hover,
+body > nav.navbar .nav-link.active {
+    color: var(--ux-gold-bright) !important;
+}
+
+body > nav.navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.72rem;
+    right: 0.72rem;
+    bottom: 0.28rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--ux-gold-bright);
+}
+
+.navbar-tools .btn {
+    border-radius: 999px !important;
+    font-size: 0.84rem;
+    font-weight: 650;
+    padding: 0.46rem 0.95rem !important;
+    white-space: nowrap;
+}
+
+.btn-ghost-light {
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-ghost-light:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(244, 205, 115, 0.7) !important;
+    color: var(--ux-gold-bright) !important;
+}
+
+.btn-gold {
+    border: 1px solid var(--ux-gold-bright) !important;
+    background: linear-gradient(135deg, #F4CD73 0%, #D9B44A 100%) !important;
+    color: #26301F !important;
+    font-weight: 750 !important;
+    box-shadow: 0 10px 22px -14px rgba(244, 205, 115, 0.9);
+}
+
+.btn-gold:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    color: #1B241B !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. NÚT / FORM DÙNG CHUNG
+   -------------------------------------------------------------------------- */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 650;
+    transition: transform 160ms ease, box-shadow 160ms ease,
+                background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-primary {
+    border: none !important;
+    background: linear-gradient(135deg, var(--ux-green) 0%, var(--ux-green-deep) 100%) !important;
+    border-radius: 999px !important;
+    padding: 0.6rem 1.2rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 12px 24px -14px rgba(11, 93, 70, 0.85);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 28px -14px rgba(11, 93, 70, 0.95);
+}
+
+.btn-outline-secondary {
+    border-radius: 999px !important;
+    border-color: var(--ux-line) !important;
+    color: var(--ux-muted) !important;
+    font-weight: 600 !important;
+}
+
+.btn-outline-secondary:hover {
+    border-color: var(--ux-green) !important;
+    color: var(--ux-green) !important;
+    background: var(--ux-green-soft) !important;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px !important;
+    border-color: var(--ux-line) !important;
+    padding: 0.68rem 0.9rem !important;
+    font-size: 0.94rem !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ux-green) !important;
+    box-shadow: 0 0 0 4px rgba(11, 93, 70, 0.12) !important;
+}
+
+.form-label {
+    color: var(--ux-ink) !important;
+    font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO TRANG CHỦ
+   -------------------------------------------------------------------------- */
+
+.hero {
+    background:
+        radial-gradient(circle at 82% 15%, rgba(244, 205, 115, 0.18), transparent 34%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 9px),
+        linear-gradient(118deg, #06382B 0%, #0B5D46 56%, #147A5B 100%) !important;
+    padding-top: 76px !important;
+    padding-bottom: 84px !important;
+}
+
+.hero::after {
+    width: 620px;
+    height: 620px;
+    top: -220px;
+    right: -170px;
+    background: radial-gradient(
+        circle,
+        rgba(244, 205, 115, 0.2) 0%,
+        rgba(244, 205, 115, 0) 68%
+    );
+}
+
+.hero-badge {
+    border-color: rgba(244, 205, 115, 0.55) !important;
+    background: rgba(244, 205, 115, 0.14) !important;
+    color: var(--ux-gold-bright) !important;
+    font-weight: 700 !important;
+}
+
+.hero-title {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+    text-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-highlight {
+    background: none !important;
+    color: var(--ux-gold-bright) !important;
+    padding: 0 !important;
+    text-decoration: underline;
+    text-decoration-color: rgba(244, 205, 115, 0.75);
+    text-decoration-thickness: 5px;
+    text-underline-offset: 9px;
+}
+
+.hero-text {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 1.05rem !important;
+}
+
+.hero-actions .btn-light {
+    border: 1px solid var(--ux-gold-bright) !important;
+    background: linear-gradient(135deg, #F4CD73 0%, #D9B44A 100%) !important;
+    color: #26301F !important;
+    font-weight: 750 !important;
+    box-shadow: 0 14px 28px -16px rgba(244, 205, 115, 0.95);
+}
+
+.hero-actions .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    color: #FFFFFF !important;
+    font-weight: 650 !important;
+}
+
+.hero-actions .btn-outline-light:hover {
+    border-color: var(--ux-gold-bright) !important;
+    color: var(--ux-gold-bright) !important;
+}
+
+.hero-stat {
+    border-color: rgba(244, 205, 115, 0.32) !important;
+    border-top: 2px solid rgba(244, 205, 115, 0.7) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+}
+
+.hero-stat-value {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.hero-stat-label {
+    color: var(--ux-gold-bright) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. KHỐI CAM KẾT / DANH MỤC / TIÊU ĐỀ
+   -------------------------------------------------------------------------- */
+
+.section-title::after {
+    width: 64px;
+    height: 5px;
+}
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px !important;
+    padding: 28px 22px 24px !important;
+    box-shadow: var(--ux-shadow-card) !important;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ux-green) 0%, var(--ux-gold) 100%);
+}
+
+.feature-icon {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 16px !important;
+}
+
+.category-card {
+    min-height: 108px !important;
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FBF9 100%) !important;
+    box-shadow: var(--ux-shadow-card) !important;
+}
+
+.category-card:hover {
+    border-color: var(--ux-green) !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--ux-green-soft) 100%) !important;
+}
+
+.category-count {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ux-green-soft);
+    color: var(--ux-green) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. BỘ LỌC + THẺ SẢN PHẨM
+   -------------------------------------------------------------------------- */
+
+.filter-panel {
+    align-items: end;
+    gap: 18px !important;
+    margin-bottom: 22px !important;
+    padding: 22px 22px 20px !important;
+    border: 1px solid var(--ux-line) !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: var(--ux-shadow-card) !important;
+}
+
+.filter-panel .form-label {
+    margin-bottom: 0.4rem !important;
+    font-size: 0.76rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ux-muted) !important;
+}
+
+.filter-panel .col-md-auto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.result-count {
+    margin-bottom: 1.25rem !important;
+    font-size: 0.9rem !important;
+    color: var(--ux-muted) !important;
+}
+
+.result-count strong {
+    color: var(--ux-green) !important;
+    font-size: 1.02rem !important;
+}
+
+.card {
+    position: relative;
+    border-radius: 18px !important;
+    border-color: var(--ux-line) !important;
+    box-shadow: var(--ux-shadow-card) !important;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(195, 154, 53, 0.55) !important;
+    box-shadow: var(--ux-shadow-hover) !important;
+}
+
+/* Ghi đè inline height:260px trong products.php bằng tỉ lệ cố định */
+.card .bg-light[style*="height"] {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    padding: 22px !important;
+    background: linear-gradient(180deg, #F9FBFA 0%, #EDF4F0 100%) !important;
+    overflow: hidden;
+}
+
+.card .bg-light img {
+    transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .bg-light img {
+    transform: scale(1.07);
+}
+
+.product-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 205, 115, 0.65);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ux-green-deep);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.4);
+}
+
+.product-badge i {
+    color: var(--ux-gold);
+}
+
+.card-body {
+    padding: 20px 20px 22px !important;
+}
+
+.card-body p.fw-bold.fs-5 {
+    color: #B4232A !important;
+    font-size: 1.32rem !important;
+    font-weight: 800 !important;
+}
+
+.card-body .btn-outline-primary {
+    border-color: var(--ux-green) !important;
+    border-radius: 999px !important;
+    color: var(--ux-green) !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1rem !important;
+}
+
+.card-body .btn-outline-primary:hover {
+    background: var(--ux-green) !important;
+    color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. CHI TIẾT SẢN PHẨM
+   -------------------------------------------------------------------------- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border: 1px solid var(--ux-line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--ux-green) !important;
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: var(--ux-shadow-card);
+}
+
+.back-link:hover {
+    border-color: var(--ux-green);
+    background: var(--ux-green-soft);
+}
+
+main.py-5 .col-lg-6 > .bg-light[style*="height"] {
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 28px !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--ux-line) !important;
+    background: linear-gradient(180deg, #F9FBFA 0%, #EBF3EF 100%) !important;
+}
+
+main.py-5 .col-lg-6 .border.rounded.bg-light[style*="height"] {
+    aspect-ratio: 1 / 1 !important;
+    padding: 10px !important;
+    border-radius: 14px !important;
+    border-color: var(--ux-line) !important;
+    background: #FFFFFF !important;
+}
+
+main.py-5 h1.h3 {
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+}
+
+main.py-5 p.fs-3.fw-bold.text-primary {
+    display: inline-block;
+    margin-bottom: 1.1rem !important;
+    padding: 12px 20px;
+    border: 1px solid #EBD9A8;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--ux-gold-soft) 0%, #FFFFFF 100%);
+    color: #A61F26 !important;
+    font-size: 1.85rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+}
+
+main.py-5 hr {
+    border-color: var(--ux-line) !important;
+    opacity: 1 !important;
+}
+
+main.py-5 dl.row dt {
+    color: var(--ux-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+main.py-5 dl.row dd {
+    color: var(--ux-ink);
+    font-weight: 600;
+}
+
+main.py-5 input#quantity.form-control {
+    border-radius: 10px !important;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   8. GIỎ HÀNG / FORM XÁC THỰC / THÔNG BÁO
+   -------------------------------------------------------------------------- */
+
+main.py-5 .alert-info {
+    border: 1px dashed #B5DCCB !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--ux-green-soft) 100%) !important;
+    color: var(--ux-green-deep) !important;
+    padding: 1.6rem !important;
+    text-align: center;
+    font-size: 0.98rem;
+}
+
+main.py-5 .alert-info::before {
+    content: "\f07a";
+    display: block;
+    margin-bottom: 10px;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 2.1rem;
+    color: var(--ux-green);
+}
+
+.row.justify-content-center > div[class*="col-"] {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px !important;
+    box-shadow: 0 34px 68px -42px rgba(7, 63, 49, 0.65) !important;
+}
+
+.row.justify-content-center > div[class*="col-"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ux-green) 0%, var(--ux-gold) 100%);
+}
+
+.row.justify-content-center h1.h3 {
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.alert {
+    border-radius: 12px !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. PHÂN TRANG + FOOTER
+   -------------------------------------------------------------------------- */
+
+.pagination .page-link {
+    border-color: var(--ux-line) !important;
+    border-radius: 10px !important;
+    color: var(--ux-green) !important;
+    font-weight: 650;
+}
+
+.pagination .active .page-link {
+    background: var(--ux-green) !important;
+    border-color: var(--ux-green) !important;
+    color: #FFFFFF !important;
+}
+
+.site-footer {
+    background: linear-gradient(180deg, var(--ux-green-deep) 0%, var(--ux-green-ink) 100%) !important;
+    border-top: 3px solid var(--ux-gold) !important;
+}
+
+.site-footer-top {
+    padding-top: 54px !important;
+    padding-bottom: 40px !important;
+}
+
+.site-footer-heading {
+    color: var(--ux-gold-bright) !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+.site-footer-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+}
+
+.site-footer-text {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.site-footer-list a {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.site-footer-list a:hover {
+    color: var(--ux-gold-bright) !important;
+}
+
+.site-footer-contact i {
+    color: var(--ux-gold-bright) !important;
+}
+
+.site-footer-social a {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.site-footer-social a:hover {
+    border-color: var(--ux-gold-bright);
+    background: rgba(244, 205, 115, 0.14);
+    color: var(--ux-gold-bright);
+}
+
+.site-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+    body > nav.navbar {
+        position: relative !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .hero {
+        padding-top: 58px !important;
+        padding-bottom: 64px !important;
+    }
+
+    .filter-panel {
+        padding: 18px !important;
+    }
+
+    .filter-panel .col-md-auto {
+        align-items: stretch !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        padding-top: 48px !important;
+        padding-bottom: 54px !important;
+    }
+
+    .hero-title {
+        font-size: 2rem !important;
+    }
+
+    .hero-stat {
+        padding: 16px 10px !important;
+    }
+
+    .hero-stat-value {
+        font-size: 1.5rem !important;
+    }
+
+    .card .bg-light[style*="height"] {
+        aspect-ratio: 1 / 1;
+    }
+
+    .card-body {
+        padding: 17px !important;
+    }
+
+    main.py-5 p.fs-3.fw-bold.text-primary {
+        font-size: 1.45rem !important;
+    }
+}

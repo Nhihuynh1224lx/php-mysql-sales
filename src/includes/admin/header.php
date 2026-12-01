@@ -55,6 +55,10 @@ $appSubtitle = $brand['tagline'];
         href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
         rel="stylesheet"
     >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Bootstrap 5: lưới, nút, form, navbar -->
     <link
@@ -85,6 +89,10 @@ $appSubtitle = $brand['tagline'];
     -->
     <?php $adminCssFile = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/css/admin.css'; ?>
     <link rel="stylesheet" href="/assets/css/admin.css?v=<?= @filemtime($adminCssFile) ?: 1 ?>">
+
+    <!-- ATELIER ADMIN — làm mới khu quản trị theo hướng showroom editorial -->
+    <?php $atelierAdminCssFile = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/css/atelier-admin.css'; ?>
+    <link rel="stylesheet" href="/assets/css/atelier-admin.css?v=<?= @filemtime($atelierAdminCssFile) ?: 1 ?>">
 
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">

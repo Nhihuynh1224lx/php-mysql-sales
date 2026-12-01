@@ -1,0 +1,317 @@
+/* ==========================================================================
+   ATELIER ADMIN — làn gió mới cho khu quản trị
+   --------------------------------------------------------------------------
+   Giữ nguyên cấu trúc admin.css, chỉ đổi ngôn ngữ thị giác:
+   nền ngà, thẻ trắng, sidebar than đá, điểm nhấn đồng thau, tiêu đề serif.
+   ========================================================================== */
+
+:root {
+    --aadm-bg: #F5F2EB;
+    --aadm-surface: #FFFFFF;
+    --aadm-ink: #15201B;
+    --aadm-muted: #7C8982;
+    --aadm-line: #E3DED2;
+    --aadm-dark: #0B110E;
+    --aadm-forest: #123B2E;
+    --aadm-gold: #C9A45C;
+    --aadm-gold-bright: #E7C985;
+    --aadm-serif: "Cormorant Garamond", Georgia, serif;
+    --aadm-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--aadm-bg) !important;
+}
+
+.app-header {
+    background: var(--aadm-dark) !important;
+    border-bottom: 1px solid rgba(231, 201, 133, 0.25) !important;
+}
+
+.app-header-title {
+    font-family: var(--aadm-serif) !important;
+    font-size: 1.35rem !important;
+    font-weight: 600 !important;
+}
+
+.app-header-sub {
+    color: rgba(246, 243, 236, 0.55) !important;
+    font-size: 0.7rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.app-header-logo {
+    border: 1px solid var(--aadm-gold) !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--aadm-gold-bright) !important;
+    font-family: var(--aadm-serif) !important;
+    box-shadow: none !important;
+}
+
+.app-sidebar {
+    background: var(--aadm-dark) !important;
+    border-right: 1px solid rgba(231, 201, 133, 0.16) !important;
+}
+
+.app-sidebar .nav-group-title {
+    color: rgba(231, 201, 133, 0.7) !important;
+    font-size: 0.62rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+.app-sidebar .nav-link {
+    font-size: 0.82rem !important;
+    letter-spacing: 0.01em;
+}
+
+.app-sidebar .nav-link.active {
+    border-left: 2px solid var(--aadm-gold-bright) !important;
+    background: rgba(201, 164, 92, 0.14) !important;
+    color: var(--aadm-gold-bright) !important;
+}
+
+.app-sidebar .nav-link.active i {
+    color: var(--aadm-gold-bright) !important;
+}
+
+.app-main {
+    background: var(--aadm-bg) !important;
+}
+
+.app-content h1,
+.app-content h2,
+.app-content h3,
+.app-content h4 {
+    font-family: var(--aadm-sans) !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--aadm-ink) !important;
+}
+
+.app-content h1 {
+    font-size: 1.75rem !important;
+}
+
+.app-content h2 {
+    font-size: 1.4rem !important;
+}
+
+.app-content h3 {
+    font-size: 1.2rem !important;
+}
+
+.app-content .card {
+    border: 1px solid var(--aadm-line) !important;
+    border-radius: 2px !important;
+    background: var(--aadm-surface) !important;
+    box-shadow: 0 18px 44px -38px rgba(21, 32, 27, 0.4) !important;
+}
+
+.app-content .card-header {
+    border-bottom: 1px solid var(--aadm-line) !important;
+    background: var(--aadm-surface) !important;
+}
+
+.app-content .stat-card::before {
+    background: linear-gradient(90deg, var(--aadm-forest) 0%, var(--aadm-gold) 100%) !important;
+}
+
+.app-content .stat-card-value {
+    font-family: var(--aadm-sans) !important;
+    font-size: 1.9rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.app-content .stat-card-label {
+    color: var(--aadm-muted) !important;
+    font-size: 0.66rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.app-content .stat-card-icon {
+    border: 1px solid var(--aadm-line) !important;
+    border-radius: 50% !important;
+    background: var(--aadm-bg) !important;
+}
+
+.app-content .table-responsive {
+    border: 1px solid var(--aadm-line) !important;
+    border-radius: 2px !important;
+}
+
+.app-content .table > :not(caption) > * > th {
+    background: var(--aadm-bg) !important;
+    color: var(--aadm-muted) !important;
+    font-family: var(--aadm-sans) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+}
+
+.app-content .table > :not(caption) > * > td {
+    border-color: var(--aadm-line) !important;
+    color: var(--aadm-ink) !important;
+    font-family: var(--aadm-sans) !important;
+    font-size: 0.94rem !important;
+    line-height: 1.5 !important;
+}
+
+/* Mã SP và tên SP trong bảng quản trị cần đọc rõ hơn */
+.app-content .table td small,
+.app-content .table td .small {
+    font-size: 0.84rem !important;
+    color: #56645D !important;
+}
+
+.app-content .btn-primary {
+    border: 1px solid var(--aadm-forest) !important;
+    border-radius: 2px !important;
+    background: var(--aadm-forest) !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: none !important;
+}
+
+.app-content .btn-outline-secondary,
+.app-content .btn-outline-primary {
+    border: 1px solid var(--aadm-line) !important;
+    border-radius: 2px !important;
+    color: var(--aadm-ink) !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.app-content .btn-outline-primary:hover {
+    border-color: var(--aadm-forest) !important;
+    background: var(--aadm-forest) !important;
+    color: #FFFFFF !important;
+}
+
+.app-content .form-control,
+.app-content .form-select {
+    border: 1px solid var(--aadm-line) !important;
+    border-radius: 2px !important;
+    background: var(--aadm-surface) !important;
+}
+
+.app-content .form-label {
+    color: var(--aadm-muted) !important;
+    font-size: 0.68rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.app-footer {
+    background: var(--aadm-dark) !important;
+    border-top: 1px solid rgba(231, 201, 133, 0.2) !important;
+    color: rgba(246, 243, 236, 0.55) !important;
+}
+
+.app-footer-heading {
+    color: var(--aadm-gold-bright) !important;
+    font-family: var(--aadm-serif) !important;
+    font-size: 1.1rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   VAI TRÒ NÚT — Thêm / Sửa / Xóa / Hủy có màu riêng, dễ nhận diện
+   -------------------------------------------------------------------------- */
+
+.app-content .btn-warning,
+.app-content .btn-danger,
+.app-content .btn-secondary,
+.app-content .btn-outline-danger,
+.app-content .btn-outline-success {
+    border-radius: 2px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: none !important;
+}
+
+/* Thêm / Lưu — xanh rừng đặc (btn-primary ở trên) */
+.app-content .btn-success {
+    border: 1px solid var(--aadm-forest) !important;
+    border-radius: 2px !important;
+    background: var(--aadm-forest) !important;
+    color: #FFFFFF !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: none !important;
+}
+
+.app-content .btn-success:hover {
+    background: var(--aadm-dark) !important;
+    border-color: var(--aadm-dark) !important;
+}
+
+/* Sửa — viền/chữ đồng thau, hover điền vàng */
+.app-content .btn-warning {
+    border: 1px solid var(--aadm-gold) !important;
+    background: transparent !important;
+    color: #8A6A22 !important;
+}
+
+.app-content .btn-warning:hover {
+    background: var(--aadm-gold) !important;
+    border-color: var(--aadm-gold) !important;
+    color: #1B1710 !important;
+}
+
+/* Xóa — đỏ đất, viền mảnh, hover điền đỏ */
+.app-content .btn-danger,
+.app-content .btn-outline-danger {
+    border: 1px solid #B54747 !important;
+    background: transparent !important;
+    color: #B54747 !important;
+}
+
+.app-content .btn-danger:hover,
+.app-content .btn-outline-danger:hover {
+    background: #B54747 !important;
+    border-color: #B54747 !important;
+    color: #FFFFFF !important;
+}
+
+/* Hủy / Quay lại — trung tính, không cạnh tranh với Thêm */
+.app-content .btn-secondary {
+    border: 1px solid var(--aadm-line) !important;
+    background: transparent !important;
+    color: var(--aadm-muted) !important;
+}
+
+.app-content .btn-secondary:hover {
+    border-color: var(--aadm-ink) !important;
+    background: transparent !important;
+    color: var(--aadm-ink) !important;
+}
+
+/* Trạng thái/xác nhận tích cực */
+.app-content .btn-outline-success {
+    border: 1px solid #2F7D5B !important;
+    background: transparent !important;
+    color: #2F7D5B !important;
+}
+
+.app-content .btn-outline-success:hover {
+    background: #2F7D5B !important;
+    color: #FFFFFF !important;
+    border-color: #2F7D5B !important;
+}
+
+.app-content .btn-link {
+    color: var(--aadm-forest) !important;
+    font-weight: 700 !important;
+}

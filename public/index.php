@@ -98,33 +98,31 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
     <div class="container">
 
-        <div class="row align-items-center g-5">
+        <div class="row g-5">
 
-            <div class="col-lg-7">
+            <div class="col-lg-8">
 
                 <span class="hero-badge">
                     <i class="fa-solid fa-award"></i>
-                    Cửa hàng dụng cụ bida uy tín
+                    Showroom dụng cụ bida · Tuyển chọn chính hãng
                 </span>
 
                 <h1 class="hero-title">
-                    Trang thiết bị bida
-                    <span class="hero-highlight">
-                        chính hãng
-                    </span>
+                    Đẳng cấp
+                    <span class="hero-highlight">trên từng cú đánh.</span>
                 </h1>
 
                 <p class="hero-text">
-                    Bàn bida, cơ, bao cơ, lơ và phụ kiện đến từ những
-                    thương hiệu hàng đầu. Sản phẩm được tuyển chọn kỹ,
-                    bảo hành đầy đủ, giao hàng toàn quốc.
+                    Bàn bida, cơ, phụ kiện và thiết bị được chọn lọc từ những
+                    thương hiệu uy tín. Tư vấn tận nơi, giao hàng toàn quốc
+                    và bảo hành rõ ràng cho mỗi sản phẩm.
                 </p>
 
                 <div class="hero-actions">
 
                     <a href="/products.php" class="btn btn-light btn-lg">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        Mua sắm ngay
+                        <i class="fa-solid fa-arrow-right"></i>
+                        Khám phá bộ sưu tập
                     </a>
 
                     <a
@@ -138,54 +136,42 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
             </div>
 
-            <div class="col-lg-5">
+        </div>
 
-                <div class="row g-3 hero-stats">
+    </div>
 
-                    <div class="col-6">
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">
-                                <?= $totalProducts ?>
-                            </span>
-                            <span class="hero-stat-label">
-                                Sản phẩm
-                            </span>
-                        </div>
+    <div class="hero-stats">
+
+        <div class="container">
+
+            <div class="row g-0">
+
+                <div class="col-6 col-lg-3">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value"><?= $totalProducts ?></span>
+                        <span class="hero-stat-label">Sản phẩm</span>
                     </div>
+                </div>
 
-                    <div class="col-6">
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">
-                                <?= $totalCategories ?>
-                            </span>
-                            <span class="hero-stat-label">
-                                Danh mục
-                            </span>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value"><?= $totalCategories ?></span>
+                        <span class="hero-stat-label">Danh mục</span>
                     </div>
+                </div>
 
-                    <div class="col-6">
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">
-                                100%
-                            </span>
-                            <span class="hero-stat-label">
-                                Chính hãng
-                            </span>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">100%</span>
+                        <span class="hero-stat-label">Chính hãng</span>
                     </div>
+                </div>
 
-                    <div class="col-6">
-                        <div class="hero-stat">
-                            <span class="hero-stat-value">
-                                24/7
-                            </span>
-                            <span class="hero-stat-label">
-                                Hỗ trợ
-                            </span>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">24/7</span>
+                        <span class="hero-stat-label">Hỗ trợ</span>
                     </div>
-
                 </div>
 
             </div>

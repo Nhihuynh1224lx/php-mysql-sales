@@ -98,9 +98,22 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
 <div class="container py-4">
 
-    <div class="row justify-content-center">
+    <div class="auth-shell">
 
-        <div class="col-md-7 col-lg-5">
+        <aside class="auth-aside">
+
+            <span class="auth-kicker">Bida Hoàng Nhi · Member</span>
+
+            <h2>Chào mừng<br>trở lại.</h2>
+
+            <p>
+                Đăng nhập để lưu giỏ hàng, theo dõi đơn hàng và nhận
+                tư vấn chọn thiết bị phù hợp từ đội ngũ showroom.
+            </p>
+
+        </aside>
+
+        <div class="auth-main">
 
             <h1 class="h3 mb-4">
                 Đăng nhập

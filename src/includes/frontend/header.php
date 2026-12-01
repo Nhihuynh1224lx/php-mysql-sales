@@ -30,6 +30,10 @@ require_once '/var/www/src/config/brand.php';
         href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
         rel="stylesheet"
     >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -57,6 +61,20 @@ require_once '/var/www/src/config/brand.php';
     -->
     <?php $storefrontCssFile = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/css/storefront.css'; ?>
     <link rel="stylesheet" href="/assets/css/storefront.css?v=<?= @filemtime($storefrontCssFile) ?: 1 ?>">
+
+    <!--
+        Lớp hoàn thiện UX/UI (modern.css): sticky header, nhịp khoảng trắng,
+        thẻ sản phẩm/hero/footer tinh chỉnh cho hiện đại và đồng bộ chủ đề.
+        Đặt SAU storefront.css để ghi đè có chọn lọc.
+    -->
+    <?php $modernCssFile = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/css/modern.css'; ?>
+    <link rel="stylesheet" href="/assets/css/modern.css?v=<?= @filemtime($modernCssFile) ?: 1 ?>">
+
+    <!--
+        ATELIER — hướng thiết kế mới: showroom editorial (xài sau modern.css).
+    -->
+    <?php $atelierCssFile = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/css/atelier.css'; ?>
+    <link rel="stylesheet" href="/assets/css/atelier.css?v=<?= @filemtime($atelierCssFile) ?: 1 ?>">
 
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">

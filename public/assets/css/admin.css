@@ -1159,3 +1159,133 @@ h1, h2 {
         margin: 24px 0 18px;
     }
 }
+
+/* ==========================================================================
+   POLISH — điểm nhấn hiện đại cho khu quản trị (đồng bộ storefront)
+   ========================================================================== */
+
+.app-header {
+    border-bottom: 1px solid rgba(244, 205, 115, 0.22);
+    box-shadow: 0 16px 32px -26px rgba(0, 0, 0, 0.65);
+}
+
+.app-header-logo {
+    border: 1px solid rgba(244, 205, 115, 0.55);
+    background: linear-gradient(135deg, #0B5D46 0%, #073F31 100%);
+    color: #F4CD73;
+    font-weight: 800;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.app-header-title {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.app-header-chip {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.app-sidebar .nav-link.active {
+    border-left: 3px solid #F4CD73;
+}
+
+.app-sidebar .nav-group-title {
+    color: #9BB0A8;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.app-content h1,
+.app-content h2,
+.app-content h3 {
+    letter-spacing: -0.025em;
+    font-weight: 800;
+}
+
+.app-content .card {
+    border-color: var(--admin-nav-line);
+    border-radius: 16px;
+    box-shadow: 0 16px 36px -28px rgba(7, 63, 49, 0.42);
+}
+
+.app-content .card:hover {
+    box-shadow: 0 22px 44px -28px rgba(7, 63, 49, 0.55);
+}
+
+.app-content .stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.app-content .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #0B5D46 0%, #C39A35 100%);
+}
+
+.app-content .stat-card-value {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.app-content .stat-card-icon {
+    border-radius: 14px;
+}
+
+.app-content .quick-link {
+    border-radius: 12px;
+    font-weight: 650;
+    transition: transform 160ms ease, border-color 160ms ease,
+                background-color 160ms ease;
+}
+
+.app-content .quick-link:hover {
+    transform: translateY(-2px);
+    border-color: #0B5D46;
+    background: #E8F3EE;
+}
+
+.app-content .table-responsive {
+    border-radius: 14px;
+    border: 1px solid var(--admin-nav-line);
+}
+
+.app-content .table > :not(caption) > * > th {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.app-content .btn-primary {
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px -12px rgba(11, 93, 70, 0.85);
+}
+
+.app-content .btn-outline-secondary,
+.app-content .btn-outline-primary {
+    border-radius: 999px;
+    font-weight: 650;
+}
+
+.app-content .progress.status-bar {
+    border-radius: 999px;
+    height: 8px;
+}
+
+.app-content .lowstock-item {
+    border-radius: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .app-header {
+        position: relative;
+    }
+}

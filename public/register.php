@@ -132,9 +132,22 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
 <div class="container py-4">
 
-    <div class="row justify-content-center">
+    <div class="auth-shell">
 
-        <div class="col-md-7 col-lg-5">
+        <aside class="auth-aside">
+
+            <span class="auth-kicker">Bida Hoàng Nhi · Member</span>
+
+            <h2>Gia nhập<br>showroom.</h2>
+
+            <p>
+                Tạo tài khoản để lưu sản phẩm yêu thích, đặt hàng nhanh
+                và được tư vấn riêng về bàn bida, cơ và phụ kiện.
+            </p>
+
+        </aside>
+
+        <div class="auth-main">
 
             <h1 class="h3 mb-4">
                 Đăng ký tài khoản
