@@ -140,7 +140,15 @@ Khai báo trong `.env` (file này **không** đưa lên Git):
 | `MYSQL_USER` | `appuser` | Tài khoản ứng dụng dùng để kết nối |
 | `MYSQL_PASSWORD` | `apppassword` | Mật khẩu tài khoản ứng dụng |
 
-## Ghi chú
+## Hướng dẫn truy cập & Ghi chú
 
-Khu quản trị (`/admin/`) hiện **chưa có kiểm tra đăng nhập** — đây là hạn chế đã
-được nêu rõ trong phần nhận xét và hướng phát triển của báo cáo.
+- **Cách vào khu quản trị:** Để giữ giao diện mua hàng gọn gàng và đúng thực tế, 
+nút/liên kết **Quản trị** đã được ẩn khỏi trang chủ và chân trang của khách hàng. 
+Để truy cập khu vực quản trị, vui lòng nhập trực tiếp đường dẫn **`http://localhost:8080/admin/`** 
+trên thanh địa chỉ trình duyệt.
+- **Các phân hệ quản trị (8 phân hệ):** Sau khi vào `/admin/`, 
+thanh điều hướng phía trên cho phép thao tác CRUD đầy đủ với: *Danh mục, Sản phẩm, Nhà cung cấp, 
+Khách hàng, Nhân viên, Đơn hàng (kèm cập nhật trạng thái & tự động hoàn tồn kho khi hủy), 
+Đơn vị vận chuyển* và *Tin tức*.
+- **Lưu ý bảo mật:** Khu quản trị (`/admin/`) hiện **chưa có kiểm tra đăng nhập và phân quyền** — đây là
+ hạn chế đã được nêu rõ trong phần nhận xét và hướng phát triển của báo cáo.
